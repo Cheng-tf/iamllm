@@ -40,6 +40,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0077b5; outline-offs
 .custom-button[aria-pressed="true"] { text-decoration: underline; }
 .back-to-top { color: #113f7c; }
 .footer-col { overflow-wrap: anywhere; }
+.footer-contact, .footer-note { font-size: 15px; color: #828282; }
+.footer-contact { margin-bottom: 12px; overflow-wrap: anywhere; }
+.footer-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
 @media screen and (max-width: 800px) {
   .pub-left, .pub-right { width: 100%; }
   .publications { max-width: 100%; }
