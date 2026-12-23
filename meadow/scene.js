@@ -107,9 +107,10 @@ ifkfkkkyi
 ifkfkkkbi
 ifkfkkkbi
 ifkfkkkbi`)
- // Four sails in identical quarter turns.
+ // Keep the tower and hub still. Rotate the sails around the local origin.
+ art+='<g transform="translate('+x+' '+(y-5)+')"><g class="sails">';
  for(let i=0;i<4;i++){
-   art+='<g transform="translate('+x+' '+(y-5)+') rotate('+i*90+')">';
+   art+='<g transform="rotate('+i*90+')">';
    for(let u=0;u<=19;u++){
      for(let v=0;v<=19;v++){
        const n=u+v, offset=Math.abs(u-v);
@@ -121,6 +122,7 @@ ifkfkkkbi`)
    }
    art+='</g>'
  }
+ art+='</g></g>';
  place(x-3,y-8,`
 ..iii
 .ibfbi
@@ -167,7 +169,13 @@ function paint(){
   box(x,top,1,3,color);box(x-1,top+1,3,1,color);box(x,top+1,1,1,color==='y'?'o':'y');
  })
  field.setAttribute('viewBox','0 0 '+w+' '+h);
- field.style.height=(scale*h)+'px';field.innerHTML=art
+ field.style.height=(scale*h)+'px';field.innerHTML=art;
+ const motion=document.getElementById('motion');
+ Object.assign(motion.style,{
+   left:(right/w*100)+'%', bottom:(h-(floor-33))*scale+'px',
+   width:48*scale+'px',height:48*scale+'px'
+ });
+ motion.hidden=false;
 }
 let prev=0;
 new ResizeObserver(()=>{if(prev!==field.clientWidth){prev=field.clientWidth;paint()}}).observe(field);

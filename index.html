@@ -8,7 +8,7 @@
   <title>Tengfei Cheng</title>
   <link rel="icon" type="image/png" href="images/favicon/favicon-32x32.png">
   <link rel="preload" href="meadow/jersey.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="meadow/style.css">
+  <link rel="stylesheet" href="meadow/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#bio">Skip to content</a>
@@ -17,19 +17,21 @@
  <nav aria-label="Main">
   <a href="#top" class="brand" aria-label="Home"><svg aria-hidden="true"><use href="#book"/></svg></a>
   <div class="links" id="links">
-   <a href="#bio">About</a>
-   <a href="#news">News</a>
-   <a href="#publications">Publications</a>
-   <a href="#timeline">Experience</a>
-   <a href="#projects">Projects</a>
-  </div>
+        <a class="page-link" href="#bio">Biography</a>
+        <a class="page-link" href="#timeline">Experiences</a>
+        <a class="page-link" href="#publications">Publications</a>
+        <a class="page-link" href="https://github.com/Cheng-tf">GitHub</a>
+        <a class="page-link" href="#projects">Projects</a>
+        <a class="page-link" href="#awards">Honors &amp; Awards</a>
+        <a class="page-link" href="#hobbies">Hobbies</a>
+      </div>
   <button class="toggle" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg><svg aria-hidden="true" class="sun"><use href="#sun"/></svg></button>
   <button class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3h18v2H1zM1 9h18v2H1zM1 15h18v2H1z"/></svg></button>
  </nav>
  <!-- Profile and links -->
  <div class="intro">
   <h1>Tengfei Cheng</h1>
-  <p>I study how intelligent agents reason, act, and learn from feedback.</p>
+  <p id="my-email"><a href="mailto:2207310514@st.gxu.edu.cn">2207310514 [at] st.gxu.edu.cn</a></p>
   <div class="actions">
    <a href="mailto:2207310514@st.gxu.edu.cn"><svg aria-hidden="true"><use href="#email"/></svg>Email</a>
    <a href="https://github.com/Cheng-tf"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -41,83 +43,39 @@
   <svg aria-hidden="true" class="spark s1"><use href="#starlet"/></svg><svg aria-hidden="true" class="spark s2"><use href="#starlet"/></svg>
   <svg id="meadow" preserveAspectRatio="none"></svg>
  </div>
+ <button type="button" id="motion" aria-label="Pause windmill" title="Pause windmill" hidden></button>
 </header>
 
-<main>
-<section id="bio">
-  <h2><svg aria-hidden="true"><use href="#sprout"/></svg>About Me</h2>
- <img id="profile-avatar" src="images/photo1.png" width="152" height="152" fetchpriority="high" alt="Tengfei Cheng">
- <p>I studied Computer Science and Technology at <a href="https://www.gxu.edu.cn/">Guangxi University</a>. As a research assistant at the <a href="https://www.liverpool.ac.uk/">University of Liverpool</a> and <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a>, I worked on multimodal and embodied agents. I’m interested in how agents can use experience to improve their decisions.</p>
- <details>
-  <summary>More about my background</summary>
-  <p>At Guangxi University, I worked with <a href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=dYcYJfUAAAAJ">Prof. Yunxuan Dong</a> on time series forecasting. Our work led to a first-author paper in <em>Electric Power Systems Research</em>. At Liverpool, I studied how multimodal agents learn through reinforcement learning. At Shanghai Jiao Tong University, I explored how refining the tools and skills available to an embodied agent can improve its performance. I plan to pursue graduate research in these areas.</p>
-  <p><b>Research interests</b> · LLM-based and RL-based agents, embodied harnesses, and self-improving agent systems.</p>
-  <p><b>Education</b> · B.Eng. in Computer Science and Technology, Guangxi University (Sep. 2022 – Jun. 2026)</p>
-  <p><b>Coursework</b> · Advanced Mathematics 97, Probability &amp; Statistics 98, Principles of AI 90.</p>
-  <p><b>English</b> · IELTS 6.5 overall.</p>
- </details>
-</section>
-
-<section id="news">
-  <h2><svg aria-hidden="true"><use href="#star"/></svg>News</h2>
- <div class="update"><time datetime="2026-09">Sep 2026</time><p><a href="https://aclanthology.org/2026.aacl-long.163/">DramaAgent</a> was accepted for an oral presentation at AACL-IJCNLP 2026.</p></div>
- <div class="update"><time datetime="2026-08">Aug 2026</time><p>Our <a href="https://doi.org/10.1016/j.epsr.2026.113398">tidal current forecasting paper</a> appeared in <em>Electric Power Systems Research</em>.</p></div>
- <div class="update"><time datetime="2026-01">Jan 2026</time><p><a href="https://arxiv.org/abs/2509.17191">VaseVQA</a> was accepted to Findings of EACL 2026.</p></div>
-</section>
-
-<section id="publications">
-  <h2><svg aria-hidden="true"><use href="#book"/></svg>Publications</h2>
- <div class="filter">
-  <button data-mode="all" aria-pressed="true">All</button>
-  <button data-mode="published" aria-pressed="false">Published</button>
-  <small>* Equal contribution</small>
- </div>
- <div class="pub-list"><article class="pub" data-published="true">
-      <div class="pub-left"><a href="https://doi.org/10.1016/j.epsr.2026.113398" aria-label="Tidal current forecasting framework"><img class="intro-img frame" src="images/paper0-thumb.png" alt="Tidal current forecasting framework" loading="lazy"></a></div>
-      <div class="pub-right">
-        <h3 class="title">A multi-periodicity learning model for tidal current speed forecasting</h3>
-        <div class="authors"><b>Tengfei Cheng</b>, Yangdi Huang, Ling Xiao, Yunxuan Dong</div>
-        <div class="publish"><span class="place">Electric Power Systems Research</span></div>
-        <div class="tags"><a class="tag" href="https://doi.org/10.1016/j.epsr.2026.113398">Paper</a> <a class="tag" href="https://arxiv.org/abs/2410.09718">arXiv</a></div>
-
+<main class="page-content">
+<div class="wrapper">
+  <section id="bio" class="bio">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#sprout"/></svg> About</h2>
+    <div class="bio-body">
+      <img id="profile-avatar" src="images/photo1.png" alt="Tengfei Cheng" width="1060" height="1484" fetchpriority="high">
+      <p>Hi, I am Tengfei Cheng. I majored in Computer Science and Technology at <a href="https://www.gxu.edu.cn/">Guangxi University</a>. I study how intelligent agents can reason, act, and improve through interaction and feedback. At Guangxi University, I worked on time series forecasting under <a href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=dYcYJfUAAAAJ">Prof. Yunxuan Dong</a> and published a first-author paper in <em>Electric Power Systems Research</em>.</p>
+      <p>I also worked as a Research Assistant at the <a href="https://www.liverpool.ac.uk/">University of Liverpool</a> with <a href="https://mengfn.github.io/">Prof. Meng Fang</a>, studying reinforcement learning-based multimodal agents, and at <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a> with <a href="https://scholar.google.com/citations?user=_A1CxG8AAAAJ">Prof. Ying Wen</a> and <a href="https://scholar.google.com/citations?user=msAmwaoAAAAJ">Prof. Yang Li</a>, studying how harness evolution can improve the performance of embodied multimodal agents. I plan to pursue graduate research focusing on LLM-based and RL-based agents, as well as embodied agents.</p>
+      <div class="bio-columns">
+        <div><h3> Research Interests</h3><ul><li>LLM-based and RL-based agents</li><li>Embodied Harness</li><li>Self-improving agent systems</li></ul>
+          <h3> English Proficiency</h3>
+          <p>IELTS overall: 6.5</p>
+        </div>
+        <div><h3> Education</h3>Guangxi University <ul><li>B.Eng. in Computer Science and Technology</li><li>Sep. 2022 – Jun. 2026</li><li>Core courses: Advanced Mathematics 97; Probability &amp; Statistics 98; Principles of AI 90.</li></ul></div>
       </div>
-    </article>
-    <article class="pub" data-published="true">
-      <div class="pub-left"><a href="https://arxiv.org/abs/2509.17191" aria-label="VaseVQA benchmark overview"><img class="intro-img frame" src="images/paper3-thumb.png" alt="VaseVQA benchmark overview" loading="lazy"></a></div>
-      <div class="pub-right">
-        <h3 class="title">VaseVQA: Multimodal Agent and Benchmark for Ancient Greek Pottery</h3>
-        <div class="authors">Jinchao Ge*, <b>Tengfei Cheng</b>*, Biao Wu*, Zeyu Zhang*, Shiya Huang, Judith Bishop, Gillian Shepherd, Meng Fang, Ling Chen, Yang Zhao</div>
-        <div class="publish"><span class="place">Findings of EACL 2026 · Poster</span></div>
-        <div class="tags"><a class="tag" href="https://arxiv.org/abs/2509.17191">Paper</a> <a class="tag" href="https://github.com/AIGeeksGroup/VaseVQA">Code</a></div>
+    </div>
+  </section>
 
-      </div>
-    </article>
-    <article class="pub" data-published="true">
-      <div class="pub-left"><a href="https://aclanthology.org/2026.aacl-long.163/" aria-label="DramaAgent Figure 2: main framework overview from the paper"><img class="intro-img frame" src="images/dramaagent-main.png" alt="DramaAgent Figure 2: main framework overview from the paper" loading="lazy"></a></div>
-      <div class="pub-right">
-        <h3 class="title">DramaAgent: Agentic Storytelling Video Generation</h3>
-        <div class="authors">Ting Huang*, Biao Wu*, Ronghao Chen*, Zeyu Zhang*, <b>Tengfei Cheng</b>, Qizhen Lan, Huacan Wang, Hao Tang</div>
-        <div class="publish"><span class="place">AACL-IJCNLP 2026 · Main Conference · Oral</span></div>
-        <div class="tags"><a class="tag" href="https://aclanthology.org/2026.aacl-long.163/">Paper</a> <a class="tag" href="https://aclanthology.org/2026.aacl-long.163.pdf">PDF</a> <a class="tag" href="https://aigeeksgroup.github.io/DramaAgent/">Project</a> <a class="tag" href="https://github.com/AIGeeksGroup/DramaAgent">Code</a></div>
-        <p class="paper-summary">Hierarchical story planning, persistent character conditioning, and reflection-guided repair for coherent long-form audiovisual generation.</p>
-      </div>
-    </article>
-    <article class="pub" data-published="false">
-      <div class="pub-left"><img class="intro-img frame" src="images/paper1-thumb.png" alt="MDoom multimodal agent benchmark overview" loading="lazy"></div>
-      <div class="pub-right">
-        <h3 class="title">MDoom: A Benchmark for Evaluating Agentic Multimodal LLMs in Doom Environments</h3>
-        <div class="authors"><b>Tengfei Cheng</b>*, Biao Wu*, Ke Xu, Ling Chen, Joey Tianyi Zhou, Meng Fang</div>
-        <div class="publish"><span class="place">Under review · ACL Rolling Review</span></div>
-        <div class="tags"></div>
+  <section id="news" class="bio">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#star"/></svg> News</h2>
+    <ul class="news-list">
+      <li><span class="news-date">[Sep. 2026]</span> <a href="https://aclanthology.org/2026.aacl-long.163/">DramaAgent</a> accepted to AACL-IJCNLP 2026 Main Conference (Oral).</li>
+      <li><span class="news-date">[Aug. 2026]</span> Paper on multi-periodicity learning for tidal current speed forecasting has been published in <a href="https://doi.org/10.1016/j.epsr.2026.113398">Electric Power Systems Research</a>.</li>
+      <li><span class="news-date">[Jan. 2026]</span> <a href="https://arxiv.org/abs/2509.17191">VaseVQA</a> accepted to Findings of EACL 2026.</li>
+    </ul>
+  </section>
 
-      </div>
-    </article></div>
-
-</section>
-
-<section id="timeline">
-  <h2><svg aria-hidden="true"><use href="#case"/></svg>Experience</h2>
- <div class="timeline-body">
+  <section id="timeline" class="timeline-brief">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#case"/></svg> Experiences</h2>
+    <div class="timeline-body">
       <div class="timeline-item">
         <div class="timeline-date">Jun. 2026 – Oct. 2026</div>
         <div class="timeline-title">Research Assistant @ <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a></div>
@@ -134,34 +92,79 @@
         <div class="timeline-desc"><p>Mentor: <a href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=dYcYJfUAAAAJ">Prof. Yunxuan Dong</a></p><p>Studied tidal current forecasting under interacting periodic patterns. I developed and evaluated a wavelet-enhanced convolutional framework to capture these patterns and their local variations.</p></div>
       </div>
     </div>
+  </section>
 
-</section>
+  <section id="publications" class="publications">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#book"/></svg> Publications</h2>
+    <div class="filter"><span class="pub-filters">(<button type="button" class="custom-button" data-filter="published" aria-pressed="false">Published</button> / <button type="button" class="custom-button" data-filter="all" aria-pressed="true">Show All</button>)</span></div>
+    <p class="contribution-note">* Equal contribution.</p>
+    <div class="pub-list"><article class="pub" data-published="true">
+      <div class="pub-left"><a href="https://doi.org/10.1016/j.epsr.2026.113398" aria-label="Tidal current forecasting framework"><img class="intro-img frame" src="images/paper0-thumb.png" alt="Tidal current forecasting framework" loading="lazy"></a></div>
+      <div class="pub-right">
+        <h3 class="title">A multi-periodicity learning model for tidal current speed forecasting</h3>
+        <div class="authors"><b>Tengfei Cheng</b>, Yangdi Huang, Ling Xiao, Yunxuan Dong</div>
+        <div class="publish"><span class="place">Electric Power Systems Research</span></div>
+        <div class="tags">[<a class="tag" href="https://doi.org/10.1016/j.epsr.2026.113398">Paper</a>] [<a class="tag" href="https://arxiv.org/abs/2410.09718">arXiv</a>]</div>
 
-<section id="projects">
-  <h2><svg aria-hidden="true"><use href="#folder"/></svg>Projects</h2>
- <article class="research-project">
+      </div>
+    </article><article class="pub" data-published="true">
+      <div class="pub-left"><a href="https://arxiv.org/abs/2509.17191" aria-label="VaseVQA benchmark overview"><img class="intro-img frame" src="images/paper3-thumb.png" alt="VaseVQA benchmark overview" loading="lazy"></a></div>
+      <div class="pub-right">
+        <h3 class="title">VaseVQA: Multimodal Agent and Benchmark for Ancient Greek Pottery</h3>
+        <div class="authors">Jinchao Ge*, <b>Tengfei Cheng</b>*, Biao Wu*, Zeyu Zhang*, Shiya Huang, Judith Bishop, Gillian Shepherd, Meng Fang, Ling Chen, Yang Zhao</div>
+        <div class="publish"><span class="place">Findings of EACL 2026 · Poster</span></div>
+        <div class="tags">[<a class="tag" href="https://arxiv.org/abs/2509.17191">Paper</a>] [<a class="tag" href="https://github.com/AIGeeksGroup/VaseVQA">Code</a>]</div>
+
+      </div>
+    </article><article class="pub" data-published="true">
+      <div class="pub-left"><a href="https://aclanthology.org/2026.aacl-long.163/" aria-label="DramaAgent Figure 2: main framework overview from the paper"><img class="intro-img frame" src="images/dramaagent-main.png" alt="DramaAgent Figure 2: main framework overview from the paper" loading="lazy"></a></div>
+      <div class="pub-right">
+        <h3 class="title">DramaAgent: Agentic Storytelling Video Generation</h3>
+        <div class="authors">Ting Huang*, Biao Wu*, Ronghao Chen*, Zeyu Zhang*, <b>Tengfei Cheng</b>, Qizhen Lan, Huacan Wang, Hao Tang</div>
+        <div class="publish"><span class="place">AACL-IJCNLP 2026 · Main Conference · Oral</span></div>
+        <div class="tags">[<a class="tag" href="https://aclanthology.org/2026.aacl-long.163/">Paper</a>] [<a class="tag" href="https://aclanthology.org/2026.aacl-long.163.pdf">PDF</a>] [<a class="tag" href="https://aigeeksgroup.github.io/DramaAgent/">Project</a>] [<a class="tag" href="https://github.com/AIGeeksGroup/DramaAgent">Code</a>]</div>
+        <p class="paper-summary">Hierarchical story planning, persistent character conditioning, and reflection-guided repair for coherent long-form audiovisual generation.</p>
+      </div>
+    </article><article class="pub" data-published="false">
+      <div class="pub-left"><img class="intro-img frame" src="images/paper1-thumb.png" alt="MDoom multimodal agent benchmark overview" loading="lazy"></div>
+      <div class="pub-right">
+        <h3 class="title">MDoom: A Benchmark for Evaluating Agentic Multimodal LLMs in Doom Environments</h3>
+        <div class="authors"><b>Tengfei Cheng</b>*, Biao Wu*, Ke Xu, Ling Chen, Joey Tianyi Zhou, Meng Fang</div>
+        <div class="publish"><span class="place">Under review · ACL Rolling Review</span></div>
+        <div class="tags"></div>
+
+      </div>
+    </article></div>
+  </section>
+
+  <section id="projects" class="bio">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#folder"/></svg> Projects</h2>
+    <article class="research-project">
       <h3>Harness-based Agents for Long-Horizon Robotic Manipulation · Jun. – Oct. 2026</h3>
       <p>Studied a VLM-guided harness integrating a frozen VLA policy with reusable skills, focusing on trace-based skill refinement, experience retrieval, and failure recovery for long-horizon manipulation. A patent application is planned.</p>
     </article>
-    <article><h3>Enterprise Practical Training · Team Lead · Oct. – Nov. 2024</h3><p>Led a team to develop a full-stack AI agent application.</p></article>
-    <article><h3>National Undergraduate Training Program for Innovation and Entrepreneurship · May 2024 – May 2025</h3><p>Implemented gesture recognition with computer vision. The project received provincial-level approval and a “Good” completion rating.</p></article>
+    <p>Enterprise Practical Training · Team Lead · Oct. – Nov. 2024<br>Led a team to develop a full-stack AI agent application.</p>
+    <p>National Undergraduate Training Program for Innovation and Entrepreneurship · May 2024 – May 2025<br>Implemented gesture recognition with computer vision. The project received provincial-level approval and a “Good” completion rating.</p>
+  </section>
 
-</section>
+  <section id="awards" class="bio">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#star"/></svg> Honors &amp; Awards</h2>
+    <ul><li>Honorable Mention, Mathematical Contest in Modeling (MCM), USA.</li><li>Provincial Second Prize, China Undergraduate Mathematical Contest in Modeling (CUMCM).</li></ul>
+  </section>
 
-<section id="awards">
-  <h2><svg aria-hidden="true"><use href="#star"/></svg>Honors &amp; Awards</h2>
- <ul><li>Honorable Mention, Mathematical Contest in Modeling (MCM), USA.</li><li>Provincial Second Prize, China Undergraduate Mathematical Contest in Modeling (CUMCM).</li></ul>
-
-</section>
-<section id="hobbies">
-  <h2><svg aria-hidden="true"><use href="#sprout"/></svg>Hobbies</h2>
-  <p>I enjoy listening to music and playing sports, especially badminton. I placed first in men’s singles at my school tournament and fifth at the Lotus Cup. I’m also a National Level-3 Badminton Referee.</p>
-</section>
+  <section id="hobbies" class="bio">
+    <h2 class="md-heading text-left"><svg aria-hidden="true"><use href="#racket"/></svg> Hobbies</h2>
+    <p>Outside of research, I enjoy a variety of sports, especially badminton 🏸 (I placed 5th in Men’s Singles at the Lotus Cup Badminton Competition and 1st in Men’s Singles at the School-level Badminton Tournament, and I am also a National Level-3 Badminton Referee). I also enjoy listening to music.</p>
+  </section>
+</div>
 </main>
-<footer>
- <div>© 2026 Tengfei Cheng · <a href="mailto:2207310514@st.gxu.edu.cn">2207310514@st.gxu.edu.cn</a>
- <p>Please enjoy the ride, embrace the detours, and be HAPPY. 👍</p></div>
- <a href="#top">Back to top ↑</a>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <p class="footer-contact">Personal Email: <a href="mailto:2207310514@st.gxu.edu.cn">2207310514@st.gxu.edu.cn</a></p>
+    <div class="footer-note"><span>© 2026 Tengfei Cheng</span><span>Please enjoy the ride, embrace the detours, and be HAPPY. <span class="like">👍<svg aria-hidden="true"><use href="#thumb"/></svg></span></span></div>
+  </div>
+  <a href="#profile-cover" class="back-to-top" aria-label="Back to top">Top</a>
 </footer>
 
 <!-- Reusable pixel symbols -->
@@ -202,9 +205,25 @@
  <symbol id="email" viewBox="0 0 18 16"><path fill="currentColor" fill-rule="evenodd" d="M0 1h18v14H0zM2 3v1h2v2h2v1h2v1h2V7h2V6h2V4h2V3zM2 6v7h14V6h-1v2h-2v1h-2v1H7V9H5V8H3V6z"/></symbol>
  <symbol id="cv" viewBox="0 0 16 18"><path fill="currentColor" fill-rule="evenodd" d="M1 0h10v2h2v2h2v14H1zM3 2v14h10V6H9V2zM5 8h6v2H5zM5 12h5v2H5z"/></symbol>
  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.4-5.5-6A4.7 4.7 0 0 1 5.7 7c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a11.5 11.5 0 0 1 6.2 0c2.4-1.6 3.4-1.3 3.4-1.3.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.8c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .8z"/></symbol>
+
+ <symbol id="racket" viewBox="0 0 23 23">
+  <path fill="var(--ink)" d="M12 1h7v1h2v2h1v6h-1v2h-2v2h-3v1h-5v1H9v2H7v2H5v2H2v-1H1v-3h2v-2h2v-2h2v-2h1V7h1V5h1V3h2z"/>
+  <path fill="#ea8b6d" d="M12 3h2V2h5v1h1v2h1v4h-1v2h-2v2h-3v1h-4v-1h-1v-2H9V8h1V6h1V4h1z"/>
+  <path fill="#fff9dc" d="M13 4h2V3h3v1h1v2h1v3h-2v2h-2v1h-4v-1h-1V7h1V5h1z"/>
+  <path fill="#92acb0" d="M13 5h1v7h-1zM16 3h1v8h-1zM12 6h7v1h-7zM11 9h7v1h-7z"/>
+  <path fill="#84c4b0" d="M2 19h2v-2h2v-2h1v2H6v2H4v2H2z"/>
+  <path fill="var(--ink)" d="M14 17h2v-1h3v1h2v4h-2v1h-4v-1h-1z"/>
+  <path fill="#ffda79" d="M15 18h2v3h-2z"/><path fill="#fffdf5" d="M17 17h2v1h1v2h-3z"/>
+ </symbol>
+ <symbol id="thumb" viewBox="0 0 20 19">
+  <path fill="#34384e" d="M9 0h4v1h1v5h4v1h1v2h1v2h-1v3h-1v3h-2v1H8v-1H6v1H0V7h6v1h1V6h1V4h1z"/>
+  <path fill="#ffdc83" d="M10 1h2v1h1v3h-1v2h5v1h1v2h1v1h-1v2h-1v3h-2v1H9v-1H6V9h2V7h1V5h1z"/>
+  <path fill="#f2a35b" d="M8 15h8v1H9v1h6v-1H8zM15 10h3v1h-3zM15 13h2v1h-2z"/>
+  <path fill="#85bbdb" d="M1 8h4v9H1z"/><path fill="#fff" d="M2 14h2v2H2zM10 6h1V3h1v4h-2z"/>
+ </symbol>
 </defs>
 </svg>
-<script src="meadow/scene.js"></script>
-<script src="meadow/controls.js"></script>
+<script src="meadow/scene.js?v=2"></script>
+<script src="meadow/controls.js?v=2"></script>
 </body>
 </html>

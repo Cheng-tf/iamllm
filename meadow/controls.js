@@ -14,10 +14,21 @@ toggle.onclick=()=>{
  const dark=document.documentElement.classList.toggle('dark');
  toggle.setAttribute('aria-pressed',String(dark));
 };
-const filters=document.querySelectorAll('[data-mode]');
+const filters=document.querySelectorAll('[data-filter]');
 filters.forEach(button=>button.onclick=()=>{
  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  document.querySelectorAll('.pub').forEach(entry=>{
-   entry.hidden=button.dataset.mode==='published' && entry.dataset.published!=='true';
+   entry.hidden=button.dataset.filter==='published' && entry.dataset.published!=='true';
  });
 });
+
+const motion=document.getElementById('motion');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function setPaused(paused){
+ document.documentElement.classList.toggle('paused',paused);
+ motion.title=paused?'Start windmill':'Pause windmill';
+ motion.setAttribute('aria-label',motion.title);
+}
+setPaused(reduce.matches);
+motion.onclick=()=>setPaused(!document.documentElement.classList.contains('paused'));
+reduce.addEventListener('change',e=>setPaused(e.matches));
