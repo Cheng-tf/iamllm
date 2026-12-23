@@ -1,20 +1,18 @@
 # Tengfei Cheng — Academic Homepage
 
-An English academic homepage adapted directly from [Jun CEN's template](https://github.com/Jun-CEN/Jun-CEN.github.io), using the original `main.css`, cover layout, profile card, timeline, and publication structure. `styles.css` contains responsive and accessibility fixes. The template credits Zeqing Yuan; that attribution is retained in the footer.
+The Meadow theme uses a local pixel font and a responsive SVG landscape. The page is static and requires no build step.
 
 ## Local preview
 
-Run `python -m http.server 8000` and open http://localhost:8000. No build or package installation is needed.
+Run `python -m http.server 8000` at the repository root and open http://localhost:8000.
 
 ## Content
 
-- `index.html`: biography, research experience, publications, projects, and awards.
-- `main.css`: original Jun CEN template stylesheet (upstream commit `762c5381bc7e67dcdd8bae726be7c83a21ca4e80`).
-- `styles.css`: local responsive and accessibility adjustments.
-- `main.js`: mobile navigation, publication filtering, and back-to-top control.
-- `images/dramaagent-main.png`: Figure 2 from DramaAgent, retrieved from the authors' project page and verified against the published PDF.
-
-Publications appear in this order: VaseVQA; tidal current forecasting; DramaAgent; MDoom. The Shanghai Jiao Tong University RA dates are June–September 2026, with advisors Ying Wen and Yang Li. Education retains the expected completion date from the supplied personal information.
+- `index.html` contains the profile, news, publications, experience, projects, awards and hobbies. Set `data-published="true"` for published articles.
+- `images/photo1.png` is the profile photo. The CV link points to `files/resume.pdf`.
+- `meadow/style.css` sets the layout, light and dark colors, and responsive rules.
+- `meadow/scene.js` draws the landscape. `meadow/controls.js` handles navigation, theme switching and publication filters.
+- The local Jersey 10 font is distributed under the SIL Open Font License in `meadow/OFL.txt`.
 
 ## Publication sources
 
